@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Massage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar untuk daftar chat -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="profile-avatar">
+                        <span class="status-indicator online"></span>
+                    </div>
+                    <div class="user-info">
+                        <h3>My Profile</h3>
+                        <span class="status-text">Online</span>
+                    </div>
+                </div>
+                <div class="sidebar-actions">
+                    <button class="btn-icon" id="newChatBtn">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" placeholder="Cari chat..." id="searchInput" class="search-input">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="chat-list" id="chatList">
+                <!-- Chat items akan ditambahkan secara dinamis -->
+            </div>
+        </div>
+        
+        <!-- Main chat area -->
+        <div class="main-content" id="mainContent">
+            <div class="chat-header" id="chatHeader">
+                <button class="btn-icon back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="chat-info">
+                    
+                    <div class="contact-details" style="margin-left: 100px;">
+                        <h3 id="contactName">Pilih Chat</h3>
+                        <span class="last-seen" id="lastSeen">Pilih chat untuk memulai percakapan</span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn-icon" id="videoCallBtn">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="btn-icon" id="voiceCallBtn">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="btn-icon" id="moreOptionsBtn">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div class="dropdown-menu" id="moreOptionsDropdown">
+                        <div class="dropdown-item" id="viewContactBtn">
+                            <i class="fas fa-user"></i>
+                            <span>Lihat Kontak</span>
+                        </div>
+                        <div class="dropdown-item" id="deleteChatBtn">
+                            <i class="fas fa-trash"></i>
+                            <span>Hapus Chat</span>
+                        </div>
+                        <div class="dropdown-item" id="deleteContactBtn">
+                            <i class="fas fa-user-minus"></i>
+                            <span>Hapus Kontak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="empty-state">
+                    <i class="fas fa-comments"></i>
+                    <h3 style="color: white;">Selamat Datang di Chat App</h3>
+                    <p style="color: white;">Pilih chat dari daftar atau buat chat baru untuk memulai percakapan</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-container" id="chatInputContainer">
+                <div class="input-actions">
+                    <button class="btn-icon" id="attachBtn">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="btn-icon" id="emojiBtn">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                </div>
+                <input type="text" placeholder="Ketik pesan..." id="messageInput" class="message-input">
+                <button class="btn-send" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk chat baru -->
+    <div class="modal" id="newChatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chat Baru</h3>
+                <button class="btn-icon close-modal" id="closeNewChatModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" placeholder="Nama kontak" id="newContactName" class="modal-input">
+                <input type="tel" placeholder="Nomor telepon (opsional)" id="newContactPhone" class="modal-input">
+                <textarea placeholder="Pesan awal (opsional)" id="newContactMessage" class="modal-textarea"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelNewChat">Batal</button>
+                <button class="btn btn-primary" id="createNewChat">Buat Chat</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk pengaturan -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pengaturan</h3>
+                <button class="btn-icon close-modal" id="closeSettingsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="userName">Nama Anda</label>
+                    <input type="text" id="userName" class="modal-input">
+                </div>
+                <div class="setting-item">
+                    <label for="userStatus">Status</label>
+                    <input type="text" id="userStatus" class="modal-input" placeholder="Saya sedang online">
+                </div>
+                <div class="setting-item">
+                    <label for="theme">Tema</label>
+                    <select id="theme" class="modal-input">
+                        <option value="light">Terang</option>
+                        <option value="dark">Gelap</option>
+                        <option value="auto">Otomatis</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="notifications"> Notifikasi Desktop
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <button class="btn btn-danger" id="clearAllChats">🗑️ Bersihkan Semua Chat</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettings">Batal</button>
+                <button class="btn btn-primary" id="saveSettings">Simpan</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk lihat kontak -->
+    <div class="modal" id="viewContactModal">
+        <div class="modal-content contact-modal">
+            <div class="modal-header">
+                <h3>Info Kontak</h3>
+                <button class="btn-icon close-modal" id="closeViewContactModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-profile">
+                    <div class="contact-avatar-large">
+                        <img id="modalContactImg" src="" alt="Contact" class="contact-img-large">
+                        <span id="modalContactStatus" class="contact-status-large"></span>
+                    </div>
+                    <h4 id="modalContactName"></h4>
+                    <p id="modalContactPhone"></p>
+                    <p id="modalContactLastSeen"></p>
+                </div>
+                <div class="contact-actions">
+                    <button class="btn btn-primary" id="sendMessageBtn">
+                        <i class="fas fa-comment"></i> Kirim Pesan
+                    </button>
+                    <button class="btn btn-secondary" id="editContactBtn">
+                        <i class="fas fa-edit"></i> Edit Kontak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
